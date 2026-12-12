@@ -1,0 +1,23 @@
+[project]
+name = "lgos-backend"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "B008", "S311", "S105", "E731", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "E501"]
+"app/seed/**" = ["E501", "S", "SIM102", "SIM113"]
+"app/simulator/engine.py" = ["E501"]  # bilingual explanation strings
+"app/dashboard/api.py" = ["E501"]

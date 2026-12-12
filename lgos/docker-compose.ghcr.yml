@@ -1,0 +1,17 @@
+# Run LGOS from images published by GitHub Actions (no local build).
+#   In .env set:  LGOS_IMAGE_OWNER=<your github user/org, lowercase>   LGOS_VERSION=latest  (or 1.0.0)
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+# Offline server: docker load -i <each .tar.gz from the release>, then the same "up -d" (skip pull).
+services:
+  db:
+    build: !reset null
+    image: ghcr.io/${LGOS_IMAGE_OWNER:?set LGOS_IMAGE_OWNER in .env}/lgos-db:${LGOS_VERSION:-latest}
+  scheduler:
+    image: ghcr.io/${LGOS_IMAGE_OWNER:?set LGOS_IMAGE_OWNER in .env}/lgos-api:${LGOS_VERSION:-latest}
+  api:
+    build: !reset null
+    image: ghcr.io/${LGOS_IMAGE_OWNER:?set LGOS_IMAGE_OWNER in .env}/lgos-api:${LGOS_VERSION:-latest}
+  web:
+    build: !reset null
+    image: ghcr.io/${LGOS_IMAGE_OWNER:?set LGOS_IMAGE_OWNER in .env}/lgos-web:${LGOS_VERSION:-latest}

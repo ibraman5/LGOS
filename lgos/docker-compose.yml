@@ -1,0 +1,72 @@
+# LGOS – Local Government Operating System
+#   cp .env.example .env   (set passwords, keys, LLM provider)
+#   docker compose up -d --build
+#   docker compose exec api python -m app.cli create-admin --username admin --full-name "System Administrator"
+# Demo instead of a real government (fictional data):
+#   docker compose exec api python -m app.cli seed-demo
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "5" }
+
+services:
+  db:
+    build: ./deploy/db
+    image: lgos-db:1.1.0
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lgos
+      POSTGRES_USER: lgos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [db-data:/var/lib/postgresql/data, ./backups:/backups]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lgos -d lgos"]
+      interval: 10s
+      retries: 10
+    logging: *logging
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    logging: *logging
+
+  api:
+    build: ./backend
+    image: lgos-api:1.1.0
+    restart: unless-stopped
+    env_file: .env
+    environment: &api-env
+      LGOS_DATABASE_URL: postgresql+psycopg://lgos:${POSTGRES_PASSWORD}@db:5432/lgos
+      LGOS_REDIS_URL: redis://redis:6379/0
+      LGOS_UPLOAD_DIR: /data/uploads
+    volumes: [uploads:/data/uploads]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    logging: *logging
+
+  # background jobs: scheduled reports, SLA escalation, semantic index refresh
+  scheduler:
+    image: lgos-api:1.1.0
+    restart: unless-stopped
+    env_file: .env
+    environment: *api-env
+    volumes: [uploads:/data/uploads]
+    entrypoint: ["python", "-m", "app.cli", "run-scheduler"]  # migrations are run by the api container
+    healthcheck: { disable: true }
+    depends_on:
+      api: { condition: service_healthy }
+    logging: *logging
+
+  web:
+    build: { context: ., dockerfile: deploy/nginx/Dockerfile }
+    image: lgos-web:1.1.0
+    restart: unless-stopped
+    ports: ["${LGOS_HTTP_PORT:-8080}:80"]
+    depends_on: [api]
+    logging: *logging
+
+volumes:
+  db-data:
+  uploads:
