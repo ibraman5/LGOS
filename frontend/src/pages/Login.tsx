@@ -41,6 +41,10 @@ export default function Login() {
           <div className="row"><div className="brand-mark"><Landmark size={19} /></div><div><h1 style={{ fontSize: 17 }}>{t("app_name")}</h1><div className="faint small">LGOS</div></div></div>
           <button type="button" className="btn sm" onClick={() => setLocale(locale === "ar" ? "en" : "ar")}>{t("language")}</button>
         </div>
+        <div className="notice">
+          <div className="small"><strong>{t("demo_sign_in_hint")}</strong></div>
+          <div className="small">{t("demo_password_hint")}</div>
+        </div>
         {!mfa ? (
           <>
             <Field label={t("username")}><input autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required autoFocus /></Field>

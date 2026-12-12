@@ -4,6 +4,8 @@ export type Locale = "ar" | "en";
 
 const AR: Record<string, string> = {
   app_name: "نظام تشغيل الحكومة المحلية",
+  demo_sign_in_hint: "للتجربة: governor",
+  demo_password_hint: "كلمة المرور التجريبية: Demo#Valley2026",
   demo_banner: "بيانات تجريبية لحكومة وهمية — لا تمثل جهة حقيقية",
   sign_in: "تسجيل الدخول", username: "اسم المستخدم", password: "كلمة المرور", mfa_code: "رمز التحقق",
   verify: "تحقق", sign_out: "تسجيل الخروج", language: "English", theme: "المظهر",
@@ -88,6 +90,8 @@ const AR: Record<string, string> = {
 
 const EN: Record<string, string> = {
   app_name: "Local Government Operating System",
+  demo_sign_in_hint: "Demo account: governor",
+  demo_password_hint: "Demo password: Demo#Valley2026",
   demo_banner: "Demo data for a fictional government – not a real entity",
   sign_in: "Sign in", username: "Username", password: "Password", mfa_code: "Verification code", verify: "Verify",
   sign_out: "Sign out", language: "العربية", theme: "Theme",
