@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       LGOS_TEST_PG: postgresql+psycopg://postgres:postgres@localhost:5432/{db}
+      LGOS_UPLOAD_DIR: /tmp/lgos-uploads
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4
