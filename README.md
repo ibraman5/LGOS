@@ -457,7 +457,6 @@ Demo accounts use the password **`Demo#Valley2026`**:
   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull
   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
   ```
-- **Deploy to a VPS:** install Docker Compose and Git on the server, clone this repository to a directory such as `/opt/lgos`, and create a protected `.env` there from `.env.example` with strong `POSTGRES_PASSWORD` and `LGOS_SECRET_KEY` values. Configure HTTPS for the public hostname and keep `LGOS_COOKIE_SECURE=true`. In repository **Settings → Secrets and variables → Actions**, add secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_PRIVATE_KEY`, and `VPS_KNOWN_HOSTS`, and variable `VPS_DEPLOY_PATH` (the absolute clone path). Pin the VPS SSH host key in `VPS_KNOWN_HOSTS`; do not use an unverified key scan in the workflow. Then run **Actions → Deploy to VPS → Run workflow** on `main`. The workflow pulls the latest `main`, rebuilds the Compose services, and waits for `/readyz`; it does not initialize demo data or create an administrator. The web image contains only the built frontend, and the repository `README.md` is excluded from Docker build context.
 
 ## Local development
 
@@ -1011,6 +1010,6 @@ LGOS_VISION_MODEL=...                # اختياري: تحليل الصور
 
 ## الترخيص
 
-هذا البرنامج يحمل ترخيص MIT. خط IBM Plex Sans Arabic المضمَّن مرخص بموجب SIL Open Font License (`backend/app/reports/fonts/OFL-LICENSE.txt`).
+اختر ترخيصاً قبل النشر (مثل MIT أو Apache-2.0). خط IBM Plex Sans Arabic المضمَّن مرخص بموجب SIL Open Font License (`backend/app/reports/fonts/OFL-LICENSE.txt`).
 
 </div>
