@@ -1010,6 +1010,6 @@ LGOS_VISION_MODEL=...                # اختياري: تحليل الصور
 
 ## الترخيص
 
-اختر ترخيصاً قبل النشر (مثل MIT أو Apache-2.0). خط IBM Plex Sans Arabic المضمَّن مرخص بموجب SIL Open Font License (`backend/app/reports/fonts/OFL-LICENSE.txt`).
+هذا البرنامج مرخص برخصة MIT. خط IBM Plex Sans Arabic المضمَّن مرخص بموجب SIL Open Font License (`backend/app/reports/fonts/OFL-LICENSE.txt`).
 
 </div>
