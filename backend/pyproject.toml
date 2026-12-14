@@ -2,6 +2,26 @@
 name = "lgos-backend"
 version = "1.0.0"
 requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn[standard]==0.54.0",
+    "gunicorn==27.0.1",
+    "SQLAlchemy==2.1.10",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.16.4",
+    "alembic==1.20.1",
+    "GeoAlchemy2==0.21.0",
+    "psycopg[binary]==3.3.10",
+    "argon2-cffi==25.1.0",
+    "pyotp==2.12.4",
+    "httpx==0.29.0",
+    "redis==8.2.0",
+    "python-multipart==0.0.32",
+    "openpyxl==3.1.5",
+    "fpdf2==2.9.0",
+    "uharfbuzz==0.57.0",
+    "pillow==13.0.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

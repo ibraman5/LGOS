@@ -28,6 +28,7 @@ TEMPLATE = "lgos_tpl"
 PASSWORD = "Demo#Valley2026"
 _counter = itertools.count()
 ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("LGOS_UPLOAD_DIR", str(ROOT / ".test-uploads"))
 
 
 def url(db: str) -> str:
