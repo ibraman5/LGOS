@@ -496,7 +496,7 @@ The API reference is at `/api/docs` (OpenAPI).
 
 ## License
 
-Choose a license before publishing (for example MIT or Apache-2.0). The bundled IBM Plex Sans Arabic font is under the SIL Open Font License (`backend/app/reports/fonts/OFL-LICENSE.txt`).
+This Project contains MIT Licence. The bundled IBM Plex Sans Arabic font is under the SIL Open Font License (`backend/app/reports/fonts/OFL-LICENSE.txt`).
 
 ---
 
